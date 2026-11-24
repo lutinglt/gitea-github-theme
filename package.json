@@ -17,7 +17,7 @@
     "bundle": "bun check && bun run build",
     "bundle:ci": "bun bundle && bun vitest",
     "bundle:release": "bun bundle && bun update:locale",
-    "check": "tsrs -b && oxlint",
+    "check": "tsrs -b --fast && oxlint",
     "commit": "bun fmt && bun bundle && bun vitest",
     "dev": "bun bundle && bun update:theme",
     "fix": "oxlint --fix",
