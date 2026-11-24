@@ -114,7 +114,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
     "error": {
       "bg": {
         "active": "#da3633",
-        "hover": "rgba(216, 52, 50, 0.775)",
+        "hover": "rgba(219, 54, 51, 0.775)",
         "self": "#f851491a",
       },
       "border": "#f8514966",
