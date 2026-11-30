@@ -38,11 +38,11 @@ jobs:
 
       - name: Format
         if: matrix.check == 'format'
-        run: bun fmt:check
+        run: bun run fmt:check
 
       - name: Test
         if: matrix.check == 'test'
-        run: bun vitest --run
+        run: bun run test
 
       - name: Build
         id: build

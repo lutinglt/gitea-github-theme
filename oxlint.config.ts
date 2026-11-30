@@ -23,7 +23,7 @@ export default defineConfig({
   plugins: ["typescript", "import"],
   env: { browser: true },
   ignorePatterns: ["**/node_modules/**", "**/dist/**"],
-  options: { typeAware: true, typeCheck: true},
+  options: { typeAware: true, typeCheck: true },
   categories: { correctness: "error" },
   rules: {
     "import/no-duplicates": ["error", { preferInline: false }],
