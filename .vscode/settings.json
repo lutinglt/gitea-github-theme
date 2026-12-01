@@ -1,0 +1,4 @@
+{
+  "oxc.enable.oxfmt": false,
+  "oxc.enable.oxlint": true
+}

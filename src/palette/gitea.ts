@@ -19,7 +19,7 @@
 
 import { opacify, saturate } from "color2k"
 
-import type { ThemeVars, GiteaColor, GitHub } from "../core"
+import type { GiteaColor, GitHub, ThemeVars } from "../core"
 import { scaleColorLight, themeVars } from "../core"
 import { deepOverride } from "../utils"
 

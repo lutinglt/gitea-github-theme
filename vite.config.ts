@@ -20,7 +20,27 @@
 import themeConfig from "@lutinglt/gitea-github-theme/themeConfig"
 import { giteaGitHubTheme } from "@lutinglt/gitea-github-theme/vite-plugin"
 import { defineConfig } from "vite"
+import { configDefaults, coverageConfigDefaults } from "vitest/config"
 
 export default defineConfig({
   plugins: [giteaGitHubTheme(themeConfig)],
+  test: {
+    include: ["**/*.test.ts"],
+    exclude: [...configDefaults.exclude, "**/dist/**", "**/assets/**"],
+    restoreMocks: true,
+    unstubGlobals: true,
+    unstubEnvs: true,
+    passWithNoTests: true,
+    expect: { requireAssertions: true },
+    sequence: {
+      concurrent: true,
+    },
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "html"],
+      // 只统计源码; 默认只报告被测试加载到的文件
+      include: ["src/**"],
+      exclude: [...coverageConfigDefaults.exclude, "**/*.css.ts"],
+    },
+  },
 })

@@ -132,7 +132,9 @@ describe("getCallerInfo", () => {
 
   it("skipFrames=1 跳过一个调用帧", () => {
     function outer() {
-      return inner()
+      // 不能写成 return inner(): 尾调用会被 JSC 消除掉 outer 帧
+      const info = inner()
+      return info
     }
     function inner() {
       return getCallerInfo(1)

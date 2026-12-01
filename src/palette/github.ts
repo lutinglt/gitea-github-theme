@@ -19,8 +19,8 @@
 
 import { mix, saturate } from "color2k"
 
+import type { Ansi, Console, Diff, GitHub, GitHubColor, Message, Other, Series16, ThemeColor } from "../core"
 import { scaleColorLight, themeVars } from "../core"
-import type { Ansi, Console, Diff, GitHub, Message, Other, Series16, GitHubColor, ThemeColor } from "../core"
 
 export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
   const ansi: Ansi = {

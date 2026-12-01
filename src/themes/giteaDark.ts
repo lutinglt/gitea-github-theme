@@ -25,6 +25,7 @@ import type {
   Ansi,
   Console,
   Diff,
+  GiteaColor,
   Message,
   Named,
   Other,
@@ -32,7 +33,6 @@ import type {
   Secondary,
   Series16,
   Syntax,
-  GiteaColor,
 } from "../core"
 import { defineTheme, themeVars } from "../core"
 

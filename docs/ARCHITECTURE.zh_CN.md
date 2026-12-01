@@ -4,9 +4,7 @@
 
 Gitea GitHub Theme 是一个构建时 CSS 生成框架，为 [Gitea](https://github.com/go-gitea/gitea) 自托管代码平台产出静态
 `.css`
-主题文件。项目以设计令牌和颜色定义为输入，通过分层管道转换，最终输出 33 个压缩后的 CSS 文件（24 个实体主题与
-9 个自动派生的 auto 主题），覆盖 9 个主题系列（default、colorblind、tritanopia、high-contrast、
-high-contrast-colorblind、high-contrast-tritanopia、pink、gitea、catppuccin）。
+主题文件。项目以设计令牌和颜色定义为输入，通过分层管道转换，最终输出 33 个压缩后的 CSS 文件（24 个实体主题与 9 个自动派生的 auto 主题），覆盖 9 个主题系列（default、colorblind、tritanopia、high-contrast、high-contrast-colorblind、high-contrast-tritanopia、pink、gitea、catppuccin）。
 
 **核心原则：** 开发时享受完整的类型安全和 CSS-in-JS 开发体验，浏览器端交付纯静态 CSS，零运行时开销。
 
@@ -115,9 +113,9 @@ Catppuccin flavor ────────────→ ThemeColor ──→ T
 GiteaColor ──────────────────────────────────→ ThemeVars
 ```
 
-`GitHubColor`、`GiteaColor`、`ThemeColor` 三个输入类型集中定义在
-[src/core/color.ts](../src/core/color.ts)，由 `@lutinglt/gitea-github-theme/core` 统一导出；`src/palette/`
-只负责转换函数，不再导出这些类型。主题声明与转换链均从 `core` 引用类型。
+`GitHubColor`、`GiteaColor`、`ThemeColor` 三个输入类型集中定义在 [src/core/color.ts](../src/core/color.ts)，由
+`@lutinglt/gitea-github-theme/core` 统一导出；`src/palette/` 只负责转换函数，不再导出这些类型。主题声明与转换链均从
+`core` 引用类型。
 
 每条路径有不同的复杂度要求：
 
@@ -206,8 +204,8 @@ export function css(strings: TemplateStringsArray, ...values: CSSInterpolation[]
 
 ### 阶段一：输入准备（`config` 钩子）
 
-`config()` 只返回 `build.rolldownOptions.input = virtual:gitea-github-theme-placeholder`；插件通过 `resolveId` 与
-`load` 提供该虚拟占位模块。Vite 需要至少一个输入才能触发 `generateBundle`，而最终产物全部由 `emitFile` 生成。
+`config()` 只返回 `build.rolldownOptions.input = virtual:gitea-github-theme-placeholder`；插件通过 `resolveId` 与 `load`
+提供该虚拟占位模块。Vite 需要至少一个输入才能触发 `generateBundle`，而最终产物全部由 `emitFile` 生成。
 
 ### 阶段二：主题解析与 CSS 生成（`generateBundle` 钩子）
 
@@ -410,8 +408,9 @@ const baseButton = css`
 
 **放弃：** 使用 vanilla-extract 内置 Vite 插件（生成按模块拆分的 CSS 文件，不适合单文件主题输出）。
 
-**权衡：** 适配器 API 无官方文档，可能在 vanilla-extract 版本间变化。通过调色板快照测试与构建产物契约测试检测 CSS
-输出变化，并在升级 `@vanilla-extract/css` 时重点回归来缓解风险。
+**权衡：**
+适配器 API 无官方文档，可能在 vanilla-extract 版本间变化。通过调色板快照测试与构建产物契约测试检测 CSS 输出变化，并在升级
+`@vanilla-extract/css` 时重点回归来缓解风险。
 
 ### 决策二：单文件 CSS 输出
 
@@ -419,8 +418,8 @@ const baseButton = css`
 
 **放弃：** 通过 `@import` 链拆分为多个 CSS 文件（Gitea 主题系统每个主题只加载一个 CSS 文件）。
 
-**权衡：** 样式覆写在 24 个实体主题文件中重复嵌入（约 60KB × 24 ≈ 1.4MB 冗余，`dist` 合计约
-2.6MB）。这是 Gitea 的约束而非设计选择。替代方案（独立 common.css）需要 Gitea 支持多文件主题加载。
+**权衡：** 样式覆写在 24 个实体主题文件中重复嵌入（约 60KB × 24 ≈ 1.4MB 冗余，`dist`
+合计约 2.6MB）。这是 Gitea 的约束而非设计选择。替代方案（独立 common.css）需要 Gitea 支持多文件主题加载。
 
 ### 决策三：LightningCSS 同时用于语法校验和输出压缩
 

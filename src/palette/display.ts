@@ -20,7 +20,7 @@
 import type { Primer } from "@lutinglt/gitea-github-theme/assets"
 import { saturate } from "color2k"
 
-import { scaleColorLight, rgba, type GitHubColor } from "../core"
+import { rgba, scaleColorLight, type GitHubColor } from "../core"
 import { deepOverride } from "../utils"
 
 export type DisplayColor = Primer["display"]["pink"]["scale"]

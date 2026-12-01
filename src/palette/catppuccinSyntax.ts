@@ -19,8 +19,8 @@
 
 import type { CatppuccinFlavor } from "@catppuccin/palette"
 
-import { rgba } from "../core"
 import type { Syntax } from "../core"
+import { rgba } from "../core"
 
 /**
  * @source https://github.com/catppuccin/catppuccin/blob/main/docs/style-guide.md

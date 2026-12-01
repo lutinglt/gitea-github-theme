@@ -20,13 +20,12 @@
 import { defineConfig } from "oxlint"
 
 export default defineConfig({
-  plugins: ["typescript", "import"],
+  plugins: ["typescript"],
   env: { browser: true },
   ignorePatterns: ["**/node_modules/**", "**/dist/**"],
   options: { typeAware: true, typeCheck: true },
   categories: { correctness: "error" },
   rules: {
-    "import/no-duplicates": ["error", { preferInline: false }],
     "prefer-const": "error",
     "no-var": "error",
     "no-unreachable": "off",

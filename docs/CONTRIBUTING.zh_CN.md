@@ -148,8 +148,8 @@ const syntaxColor: Syntax = {/* ... */}
 export default defineTheme({ colorType: "gitea", themeColor: giteaColor, syntaxColor })
 ```
 
-完成主题颜色开发后, 在 `src/themeConfig.ts` 中注册主题系列, 编译后在 Gitea 实例中截图. 截图托管在仓库的 `assets`
-分支, README 通过 raw 链接引用, 文件名与主题名对应. (推荐克隆本仓库, 避免泄露个人隐私)
+完成主题颜色开发后, 在 `src/themeConfig.ts` 中注册主题系列, 编译后在 Gitea 实例中截图. 截图托管在仓库的 `assets` 分支,
+README 通过 raw 链接引用, 文件名与主题名对应. (推荐克隆本仓库, 避免泄露个人隐私)
 
 然后将截图信息添加到 `README.md` 文件中.
 

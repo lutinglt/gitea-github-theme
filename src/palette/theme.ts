@@ -19,7 +19,7 @@
 
 import { saturate } from "color2k"
 
-import type { ThemeVars, Ansi, ThemeColor, Message, Named, Primary, Secondary, Series16 } from "../core"
+import type { Ansi, Message, Named, Primary, Secondary, Series16, ThemeColor, ThemeVars } from "../core"
 import { rgba, scaleColorLight, themeVars } from "../core"
 
 export function theme2ThemeVars(themeColor: ThemeColor): ThemeVars {

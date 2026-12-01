@@ -46,7 +46,7 @@ import {
   githubTritanopiaLightTheme,
 } from "./github"
 
-export { giteaDarkColor, giteaLightColor, giteaArcGreenColor }
+export { giteaArcGreenColor, giteaDarkColor, giteaLightColor }
 export default {
   github: {
     dark: githubDarkTheme,
