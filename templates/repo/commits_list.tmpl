@@ -7,14 +7,15 @@
 			<li class="gitea-github-theme-commit">
 				{{/* 提交信息 */}}
 				<div class="message">
-					{{if $.PageIsWiki}}
-						<span class="commit-summary" title="{{$gitCommit.MessageTitle}}">{{$gitCommit.MessageTitle | ctx.RenderUtils.RenderEmoji}}</span>
-					{{else}}
-						{{$commitLink:= printf "%s/commit/%s" $commitRepoLink (PathEscape $commitID)}}
-						<span class="commit-summary" title="{{$gitCommit.MessageTitle}}">
-							{{ctx.RenderUtils.RenderCommitMessageLinkSubject $gitCommit.MessageUTF8 $commitLink $.Repository}}
-						</span>
-					{{end}}
+					{{$title := ctx.RenderUtils.CommitDisplayTitle $gitCommit.MessageUTF8}}
+					<span class="commit-summary" title="{{$title}}">
+						{{if $.PageIsWiki}}
+							{{ctx.RenderUtils.RenderEmoji $title}}
+						{{else}}
+							{{$commitLink:= printf "%s/commit/%s" $commitRepoLink (PathEscape $commitID)}}
+							{{ctx.RenderUtils.RenderCommitMessageLinkSubject $title $commitLink $.Repository}}
+						{{end}}
+					</span>
 					{{if $gitCommit.MessageBody}}
 					<button type="button" class="ui button ellipsis-button" aria-expanded="false" data-global-click="onRepoEllipsisButtonClick">{{svg "octicon-ellipsis" 16}}</button>
 					{{end}}
