@@ -21,6 +21,10 @@ import { css, cssCombine, themeVars } from "@lutinglt/gitea-github-theme/core"
 
 const heatmap = css`
   #user-heatmap {
+    /* Gitea 按此元素的宽度绘制热力图, 需扣除下方卡片的左右内边距 */
+    width: calc(100% - 40px);
+    margin-left: auto;
+    margin-right: auto;
     + .divider:not(.divider-text) {
       border-color: #0000;
       margin: 8px 0px;
@@ -32,6 +36,8 @@ const heatmap = css`
     }
     > div {
       padding: 12px 20px;
+      margin-left: -20px;
+      margin-right: -20px;
       box-shadow:
         0px 0px 0px 1px ${themeVars.color.secondary.self},
         ${themeVars.github.shadow.resting.small};
