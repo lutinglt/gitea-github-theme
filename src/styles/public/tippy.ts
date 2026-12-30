@@ -32,7 +32,7 @@ const tippyBox = css`
     }
     /* PR 提示框 */
     &[role="dialog"] {
-      animation-duration: 80ms;
+      /* animation-duration: 80ms; */
     }
     /* 克隆菜单和PR提示框为 default */
     &[data-theme="default"],
