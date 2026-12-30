@@ -180,14 +180,16 @@ const dashboardIssues = css`
           }
           &.active {
             color: ${themeVars.color.text.self};
-            font-weight: 700;
+            font-weight: 600;
           }
         }
       }
       .list-header-filters {
-        > .item {
+        > .item.item.item {
+          background-color: unset;
+          border: none;
           border-radius: ${otherThemeVars.border.radius};
-          color: ${themeVars.color.text.light.num1};
+          color: ${themeVars.color.text.light.num1} !important;
           padding: 0px 12px;
           height: 32px;
           &:hover {

@@ -97,7 +97,6 @@ const repoFiles = css`
       }
       /* 添加文件按钮 */
       .repo-add-file {
-        padding: 0px 26px 0px 12px;
         .menu > .item {
           min-width: 128px;
           svg {

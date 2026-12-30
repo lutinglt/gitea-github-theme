@@ -63,19 +63,18 @@ const repoHeader = css`
             border-bottom-right-radius: 0;
             margin-left: 4px;
             &:hover + .ui.custom.dropdown {
-              background: ${themeVars.github.control.transparent.bgColor.hover};
+              background: ${themeVars.github.control.transparent.bgColor.hover} !important;
               box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
             }
           }
         }
         /* 仓库名称下拉菜单 */
         > .ui.custom.dropdown {
-          border-top-right-radius: ${otherThemeVars.border.radius};
-          border-bottom-right-radius: ${otherThemeVars.border.radius};
+          border-radius: 0 ${otherThemeVars.border.radius} ${otherThemeVars.border.radius} 0 !important;
           padding: 4px;
           height: 32px;
           &:hover {
-            background: ${themeVars.github.control.transparent.bgColor.hover};
+            background: ${themeVars.github.control.transparent.bgColor.hover} !important;
             box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
           }
           .menu {

@@ -19,7 +19,7 @@
     "bundle:release": "bun bundle && bun update:locale",
     "check": "bun fmt && oxlint",
     "commit": "bun fmt && bun bundle && bun run test",
-    "dev": "bun bundle && bun update:theme",
+    "dev": "bun fmt && bun bundle && bun update:theme",
     "fix": "oxlint --fix",
     "install:clean": "rm -rf node_modules bun.lock bun.lockb && bun install",
     "test": "bun run --bun vitest run",

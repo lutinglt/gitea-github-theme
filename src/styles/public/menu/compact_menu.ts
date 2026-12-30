@@ -22,16 +22,16 @@ import { css, cssCombine, otherThemeVars, themeVars } from "@lutinglt/gitea-gith
 // 单行双选项菜单
 const smallCompactMenu = css`
   /* 编辑/预览切换菜单(仓库编辑文件时的编辑器操作栏左侧) */
-  .page-content.repository.file.editor .repo-view-content .ui.edit.form .ui.top.attached.header,
+  .page-content.repository.file.editor .repo-view-content .ui.edit.form .ui.top.attached.header .flex-left-right,
   /* 订阅/关注切换菜单(应只选中订阅/关注页面, 不能选中通知页面) */
   .page-content.user.notification > .ui.container:has(.items-with-main),
   /* 里程碑/标签切换菜单(里程碑页) */
-  .page-content.repository.milestones .list-header,
+  .page-content.repository.milestones:not(.dashboard) .list-header,
   /* 里程碑/标签切换菜单(新建里程碑页) */
   .page-content.repository.new.milestone .issue-navbar,
   /* 里程碑/标签切换菜单(标签页) */
   .page-content.repository.labels .issue-navbar {
-    .ui.compact.small.menu.small-menu-items {
+    > .ui.compact.menu.small-menu-items {
       background: ${themeVars.github.controlTrack.bgColor.rest} !important;
       border: 1px solid ${themeVars.color.secondary.self};
       font-size: 14px;

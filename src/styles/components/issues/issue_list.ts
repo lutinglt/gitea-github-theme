@@ -60,7 +60,7 @@ const issueList = css`
             }
             &.active {
               color: ${themeVars.color.text.self};
-              font-weight: 700;
+              font-weight: 600;
             }
           }
         }

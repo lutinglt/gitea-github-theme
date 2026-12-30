@@ -56,7 +56,7 @@ const tippyBox = css`
     /* 差异对比中文件路径行右侧的三个点菜单 */
     &[data-theme="menu"] {
       .tippy-content {
-        padding: 8px 4px;
+        padding: 8px;
         .item {
           border-radius: ${otherThemeVars.border.radius};
           padding: 6px 8px;

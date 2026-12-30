@@ -104,4 +104,12 @@ const toggle = css`
   }
 `
 
-export default cssCombine(text, listHeader, svg, avatar, toggle)
+// Gitea 的互动背景
+const interactBg = css`
+  .interact-bg:hover,
+  .interact-bg:is(:active, .ui.dropdown[aria-expanded="true"], [aria-haspopup][aria-expanded="true"]) {
+    background-color: transparent !important;
+  }
+`
+
+export default cssCombine(text, listHeader, svg, avatar, toggle, interactBg)

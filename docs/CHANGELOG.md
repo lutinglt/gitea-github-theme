@@ -1,10 +1,19 @@
-> As discussed in the last release, too many animations don’t fit well with production apps. This update tones down most
-> animations and shortens their durations to better match an efficient production-app design.
-
 ### 🌈 Style
 
-- Optimize the animation effect of PR prompt box.
-- Synchronize the new title style of GitHub PR.
-- Reverted the menu and button animations to the previous version.
-- Removed the animations for the branch menu and for expanding log details.
-- Shortened the menu animation duration (200ms → 120ms).
+#### More GitHub-like style
+
+#### Adaptation for Gitea 29.0
+
+### 🐞 Fix
+
+#### Adaptation for Gitea 29.0
+
+- Fix some buttons with redundant interactive background colors.
+- Fix the height of the secondary menu item that is too high.
+- Fix the missing style of some buttons in the secondary menu.
+- Fix the style of the second level menu switch button.
+- Fix dashboard menu button style.
+- Fix pop-up window style.
+- Fix the excess right interval in the warehouse for adding files.
+- Fix the floating style of the dropdown menu for warehouse names.
+- Fix the internal spacing of some menus.
