@@ -4,6 +4,9 @@
 
 #### Adaptation for Gitea 29.0
 
+- Optimize SHA label style in dashboard activity.
+- Optimize heatmap style.
+
 ### 🐞 Fix
 
 #### Adaptation for Gitea 29.0
@@ -20,3 +23,4 @@
 - Fix excess dividing lines in some menus.
 - Fix pagination button style.
 - Fix section selection dropdown style.
+- Fix heatmap edge overflow.
