@@ -55,9 +55,16 @@ const selectionDropdown = css`
       }
     }
   }
-  /* 修复顶部导航栏工单管理/请求合并页面搜索框旁的选择下拉框按钮内容过窄 */
-  .list-header-search .ui.action.input > .dropdown.small {
+  /* 包含选择框按钮的搜索框
+   * 例: 顶部导航栏工单管理/请求合并页面搜索框, 软件包类型搜索框, 通常旁边有选择框和相邻元素
+   */
+  .ui.action.input > .ui.selection.dropdown {
+    /* 选择下拉框按钮内容过窄 */
     padding: 8px 40px 8px 16px;
+    /* 排除原因未知, 当初未留明确注释 */
+    &:not(:first-child) {
+      border-radius: 0;
+    }
   }
   /* 发布版本页面的分支按钮, 覆盖 Gitea 的样式, 避免按钮元素高度不一致 */
   .repository.new.release .target .selection.dropdown {
@@ -87,19 +94,6 @@ const selectionDropdown = css`
   /* 覆盖选择输入框向上弹出时的 hover 效果, 原阴影会覆盖加厚的边框线 */
   .ui.selection.dropdown.active.search.upward:hover {
     box-shadow: inset 0 0 0 1px ${themeVars.github.borderColor.accent.emphasis};
-  }
-  /* 由于之前的排除导致样式优先级变高, 小按钮去除圆角 */
-  .ui.action.input > .dropdown.small:not(:first-child) {
-    border-radius: 0;
-  }
-  /* 排除一些小按钮, 例如软件包类型, 通常相邻有元素 */
-  .ui.selection.dropdown.active:not(.small) {
-    border-bottom-left-radius: ${otherThemeVars.border.radius} !important;
-    border-bottom-right-radius: ${otherThemeVars.border.radius} !important;
-  }
-  /* 修复 Gitea 1.26 (:not(:focus)) 导致的小按钮右边框出现问题, 例如软件包类型, 通常相邻有元素 */
-  .ui.action.input:not([class*="left action"]) > .ui.small.dropdown.selection {
-    border-right: none;
   }
   /* 修复因为上面的排除导致的圆角问题 */
   /* 具体工单页面下依赖菜单选择框 */
@@ -134,6 +128,10 @@ const fixSelectionDropdown = css`
   #new-dependency-drop-list.ui.selection.dropdown {
     /* 高度对齐问题, 应该与 input 框高度一致 */
     min-height: 32px;
+  }
+  /* Gitea 29.0 在菜单中引入的多余的分割线 */
+  .ui.selection.dropdown .menu > .item:not(.filtered) ~ .item {
+    border-top: none;
   }
 `
 

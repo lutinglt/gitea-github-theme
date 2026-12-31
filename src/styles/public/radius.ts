@@ -210,7 +210,6 @@ const radiusLeft = css`
 const radiusRight = css`
   .ui.compact.menu .item,
   .ui.compact.menu:not(.secondary) .item,
-  .ui.pagination.menu .item,
   .ui.action.input > .button,
   .ui.action.input > .dropdown,
   .ui.horizontal.segments > .segment {

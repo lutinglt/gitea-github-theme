@@ -17,3 +17,6 @@
 - Fix the excess right interval in the warehouse for adding files.
 - Fix the floating style of the dropdown menu for warehouse names.
 - Fix the internal spacing of some menus.
+- Fix excess dividing lines in some menus.
+- Fix pagination button style.
+- Fix section selection dropdown style.
