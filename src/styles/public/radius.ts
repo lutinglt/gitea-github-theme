@@ -125,10 +125,10 @@ const radiusTop = css`
   .ui[class*="top attached"].segment,
   .ui[class*="top attached"].segment:last-child,
   .ui.search > .results > :first-child,
-  .ui.modal > i.icon:first-child + *,
-  .ui.modal > .dimmer:first-child + i.icon + *,
-  .ui.modal > .dimmer:first-child + *:not(.icon),
-  .ui.modal > :first-child:not(.icon):not(.dimmer) {
+  .modal-dialog > i.icon:first-child + *,
+  .modal-dialog > .dimmer:first-child + i.icon + *,
+  .modal-dialog > .dimmer:first-child + *:not(.icon),
+  .modal-dialog > :first-child:not(.icon):not(.dimmer) {
     border-radius: ${otherThemeVars.border.radius} ${otherThemeVars.border.radius} 0 0;
   }
 `
@@ -156,7 +156,7 @@ const radiusBottom = css`
     }
   }
 
-  .ui.modal,
+  .modal-dialog,
   .ui.search > .results {
     > :last-child {
       border-radius: 0 0 ${otherThemeVars.border.radius} ${otherThemeVars.border.radius};
@@ -173,7 +173,7 @@ const radiusBottom = css`
   .ui.bottom.attached.header,
   .ui[class*="bottom attached"].table,
   .ui.segment[class*="bottom attached"],
-  .ui.attached.segment:has(+ .ui.modal),
+  .ui.attached.segment:has(+ .modal-dialog),
   .ui.attached.segment:has(+ .page.buttons),
   .ui.attached.segment:has(+ .ui[class*="top attached"].header),
   .ui.segment:has(+ .ui.segment:not(.attached)) {
@@ -210,7 +210,6 @@ const radiusLeft = css`
 const radiusRight = css`
   .ui.compact.menu .item,
   .ui.compact.menu:not(.secondary) .item,
-  .ui.pagination.menu .item,
   .ui.action.input > .button,
   .ui.action.input > .dropdown,
   .ui.horizontal.segments > .segment {

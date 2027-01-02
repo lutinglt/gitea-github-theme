@@ -31,6 +31,7 @@ const branchDropdown = css`
     }
     /* 分支/标签切换 */
     > .branch-tag-tab {
+      padding: 0 12px;
       > .branch-tag-item {
         border: 0;
         border-radius: ${otherThemeVars.border.radius};

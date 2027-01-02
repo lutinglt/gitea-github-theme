@@ -63,7 +63,7 @@ const notification = css`
                 }
                 &.active {
                   color: ${themeVars.color.text.self};
-                  font-weight: 700;
+                  font-weight: 600;
                 }
                 .svg {
                   margin-right: 0 !important;
@@ -155,7 +155,7 @@ const notification = css`
               }
               &.active {
                 color: ${themeVars.color.text.self};
-                font-weight: 700;
+                font-weight: 600;
               }
               .notifications-unread-count {
                 margin-left: 4px;

@@ -46,6 +46,7 @@ const secondaryMenu = css`
       }
     }
     .item {
+      min-height: 32px;
       font-weight: 400; /* 二级导航栏不需要加粗 */
     }
     .active.item,
@@ -74,10 +75,25 @@ const secondaryMenu = css`
 
 // 小型的一般带搜索框和下拉菜单按钮的二级菜单栏
 // 例: 探索页面搜索框和筛选菜单/排序菜单, 关注/用户/组织仓库的搜索栏和筛选菜单/排序菜单
-const secondarySmallFilterMenu = css`
-  .ui.small.secondary.filter.menu {
+const secondaryFormMenu = css`
+  .ui.secondary.menu > .ui.form,
+  .ui.form + .ui.secondary.menu {
     /* 下拉菜单按钮 */
-    .ui.small.dropdown.item {
+    .ui.dropdown.item {
+      ${basicButtonStyle}
+    }
+    /* 搜索框 */
+    input[type="search"] {
+      background: unset;
+    }
+  }
+  /* Gitea 狗屎 UI 布局, 一个东西三个 HTML 结构 */
+  .ui.secondary.menu > .ui.form + .ui.dropdown.item {
+    ${basicButtonStyle}
+  }
+  /* 服了, 你赢了 */
+  .ui.form {
+    > .ui.secondary.menu > .ui.dropdown.item {
       ${basicButtonStyle}
     }
     /* 搜索框 */
@@ -96,4 +112,4 @@ const fixSecondaryFilterMenu = css`
   }
 `
 
-export default cssCombine(secondaryMenu, secondarySmallFilterMenu, fixSecondaryFilterMenu)
+export default cssCombine(secondaryMenu, secondaryFormMenu, fixSecondaryFilterMenu)

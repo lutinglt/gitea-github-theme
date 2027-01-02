@@ -46,7 +46,7 @@ const transition = css`
   .clone-panel-tab .item,
   .ui.form select,
   .ui.label,
-  .ui.modal,
+  .modal-dialog,
   .ui.checkbox label:before,
   .ui.checkbox input:checked ~ label:before,
   .ui.checkbox input:not([type="radio"]):indeterminate ~ label:before,

@@ -31,9 +31,19 @@ const dropdown = css`
       border-radius: 12px !important;
       /* 菜单统一阴影, 避免 Gitea 样式覆盖导致边框线丢失 */
       box-shadow: ${themeVars.github.shadow.floating.small} !important;
-      /* 修复 lightingcss 导致的优先级问题 */
+      /* 修复嵌套菜单的圆角和边框问题, wiki 页面和组织页面的用户下拉菜单 */
       &.scrolling {
-        box-shadow: none !important;
+        animation: none;
+        box-shadow: 0px 0px 0px 1px ${themeVars.color.secondary.self} !important;
+        border-radius: 0 !important;
+        margin: 0;
+        /* 修复嵌套菜单为最后时的圆角, wiki 菜单或普通用户无法创建组织按钮时的下拉菜单 */
+        &:last-child {
+          border-radius: 0 0 12px 12px !important;
+        }
+        + .divider {
+          display: none;
+        }
       }
       /* 忽略隐藏 */
       > .item:not(.tw-hidden) {
@@ -49,10 +59,6 @@ const dropdown = css`
         }
         &:not(.emoji):first-of-type {
           margin-top: 8px;
-          /* 工单详细页面的标签菜单中的清除选中标签按钮 */
-          &.clear-selection {
-            margin-top: 0px;
-          }
         }
         /* 不知道为什么提交差异对比页面操作中的 cherrypick 按钮无法被选中 */
         &.cherry-pick-button,
@@ -110,8 +116,17 @@ const dropdown = css`
           }
         }
       }
+      > .header {
+        padding: 8px 12px;
+        &:has(+ .divider) {
+          padding-bottom: 0;
+        }
+      }
       > .divider {
         margin: 8px 0;
+      }
+      &:has(> .divider.hidden:last-child) {
+        padding-bottom: 8px;
       }
       &:after {
         display: none !important;
@@ -136,18 +151,6 @@ const dropdown = css`
   /* 修复 wiki 的页面下拉菜单圆角 */
   .ui.floating.dropdown > .menu {
     border-radius: 12px !important;
-  }
-  /* 修复嵌套菜单的圆角问题, wiki 页面和组织页面的用户下拉菜单 */
-  .ui.dropdown .menu {
-    .scrolling.menu {
-      border-radius: 0 0 12px 12px !important;
-    }
-    /* 修复仪表板切换用户按钮菜单下无创建组织按钮时的菜单圆角 */
-    &.context-user-switch {
-      .scrolling.menu:last-child {
-        border-radius: 0 0 12px 12px !important;
-      }
-    }
   }
   /* 修复下拉菜单元素溢出问题 */
   /* 用户菜单 */

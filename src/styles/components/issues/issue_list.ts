@@ -60,7 +60,7 @@ const issueList = css`
             }
             &.active {
               color: ${themeVars.color.text.self};
-              font-weight: 700;
+              font-weight: 600;
             }
           }
         }
@@ -197,7 +197,7 @@ const issuePins = css`
     gap: 12px;
     margin-bottom: 16px;
     .issue-card {
-      padding: 16px 12px;
+      padding: 8px 4px 12px 16px;
       .content {
         .issue-card-title {
           font-size: 16px;

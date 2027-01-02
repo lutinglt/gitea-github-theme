@@ -21,7 +21,7 @@ import { css, cssCombine, themeVars } from "@lutinglt/gitea-github-theme/core"
 import { animationDown } from "@lutinglt/gitea-github-theme/styles/common"
 
 const modal = css`
-  .ui.ui.modal {
+  .modal-dialog {
     ${animationDown};
     border: 1.5px solid ${themeVars.color.light.border};
     border-radius: 12px;
@@ -50,14 +50,14 @@ const modal = css`
       border-radius: 0 0 12px 12px;
     }
     .actions > .ui.button {
-      padding: 8px 12px;
+      padding: 0px 12px;
     }
   }
 `
 
 const modalFix = css`
   /* 覆盖默认的动画 */
-  .ui.modal.transition {
+  .modal-dialog {
     ${animationDown}
   }
 `

@@ -148,6 +148,7 @@ const issueTitle = css`
             color: ${themeVars.color.text.self};
             padding: 6px 8px !important;
             height: 32px;
+            min-height: 32px;
             margin-bottom: 8px;
             position: relative;
             &.active::after {

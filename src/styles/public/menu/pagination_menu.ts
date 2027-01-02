@@ -21,13 +21,13 @@ import { css, cssCombine, otherThemeVars, themeVars } from "@lutinglt/gitea-gith
 
 // 分页菜单
 const paginationMenu = css`
-  .ui.borderless.pagination.menu {
+  .ui.pagination.menu {
     align-items: center;
     background-color: unset;
     border: 0;
     gap: 4px;
     min-height: fit-content;
-    .item.item {
+    > .item.item {
       border-radius: ${otherThemeVars.border.radius};
       min-width: 32px;
       min-height: 32px;
@@ -46,9 +46,9 @@ const paginationMenu = css`
           background: ${themeVars.github.control.transparent.bgColor.hover};
         }
       }
-      &.navigation {
+      &:last-child {
         &:not(.disabled) {
-          span,
+          color: ${themeVars.color.primary.self};
           svg {
             color: ${themeVars.color.primary.self};
           }

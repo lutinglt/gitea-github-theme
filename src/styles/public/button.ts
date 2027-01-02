@@ -147,6 +147,7 @@ const fixButtonHeight = css`
   .ui.ui.ui.ui.small.button.compact .ui.tiny.buttons .button,
   .ui.ui.ui.ui.tiny.button {
     min-height: 28px;
+    line-height: 1.5;
   }
 `
 
