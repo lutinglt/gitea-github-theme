@@ -87,6 +87,20 @@ const secondaryFormMenu = css`
       background: unset;
     }
   }
+  /* Gitea 狗屎 UI 布局, 一个东西三个 HTML 结构 */
+  .ui.secondary.menu > .ui.form + .ui.dropdown.item {
+    ${basicButtonStyle}
+  }
+  /* 服了, 你赢了 */
+  .ui.form {
+    > .ui.secondary.menu > .ui.dropdown.item {
+      ${basicButtonStyle}
+    }
+    /* 搜索框 */
+    input[type="search"] {
+      background: unset;
+    }
+  }
 `
 
 // 修复 Gitea 28.0.0 引入的多余右边距

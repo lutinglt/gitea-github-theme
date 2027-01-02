@@ -41,28 +41,27 @@ const issueSidebar = css`
         border: 0;
         font-size: 12px;
         padding: 0;
-        .ui.button {
-          font-size: 12px;
-        }
         .ui.form,
         a.fixed-text.muted,
         span.text,
         /* 列表项为空时的文字 */
         span.item.empty-list,
-        p {
-          color: ${themeVars.color.text.light.num1};
+        .ui.button {
           font-size: 12px;
         }
-        /* WIP 前缀提示 */
+        a.fixed-text.muted,
+        span.text {
+          color: ${themeVars.color.text.light.num1};
+        }
         > a,
         .ui.dropdown.select-branch,
         .ui.form,
-        a.fixed-text.muted,
         span.text,
         .ui.watching > div,
         .ui.depending > div,
         .flex-text-block,
         .ui.list,
+        /* WIP 前缀提示 */
         .toggle-wip,
         p {
           ${sidebarPadding};
@@ -75,11 +74,20 @@ const issueSidebar = css`
           }
         }
         .issue-sidebar-combo {
-          .ui.dropdown > a.fixed-text.muted {
+          /* PR 页面下的尚未完成转草稿操作项 */
+          + button {
+            ${sidebarPadding};
+          }
+          /* 标签/里程碑/项目/指派人展开标题 */
+          .ui.dropdown.full-width > .fixed-text {
+            ${sidebarPadding};
             align-items: center;
             border-radius: ${otherThemeVars.border.radius};
+            color: ${themeVars.color.text.light.num1} !important;
+            font-size: 12px;
             text-decoration-line: none;
             height: 28px;
+            margin-bottom: 4px;
             &:hover {
               background: ${themeVars.github.control.transparent.bgColor.hover};
               box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
@@ -186,32 +194,34 @@ const issueSidebar = css`
             margin: 0 !important;
           }
         }
-        /* PIN 按钮 */
-        .form-fetch-action.single-button-form .ui.button,
         /* 底部操作按钮 */
-        > .ui.show-modal.button {
-          border: 0;
-          background: unset;
-          font-weight: 400;
-          ${sidebarPadding};
-          /* 好像是浏览器 BUG, 最后不生效, 必须 !important */
-          margin: 0 !important;
-          justify-content: left;
-          &:hover {
-            background: ${themeVars.github.control.transparent.bgColor.hover};
-            box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
+        > .flex-relaxed-list {
+          gap: 0;
+          /* PIN 按钮 */
+          .form-fetch-action.single-button-form .ui.button,
+          /* 底部操作按钮 */
+          .ui.show-modal.button {
+            border: 0;
+            background: unset;
+            font-weight: 400;
+            ${sidebarPadding};
+            justify-content: left;
+            &:hover {
+              background: ${themeVars.github.control.transparent.bgColor.hover};
+              box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
+            }
+            &:active {
+              background-color: ${themeVars.github.control.transparent.bgColor.active};
+              box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
+            }
           }
-          &:active {
-            background-color: ${themeVars.github.control.transparent.bgColor.active};
-            box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
+          .ui.show-modal.button[data-modal="#sidebar-delete-issue"] {
+            color: ${themeVars.color.red.self};
+            svg {
+              color: inherit;
+            }
+            ${deleteHoverActiveStyle}
           }
-        }
-        .ui.show-modal.button[data-modal="#sidebar-delete-issue"] {
-          color: ${themeVars.color.red.self};
-          svg {
-            color: inherit;
-          }
-          ${deleteHoverActiveStyle}
         }
       }
     }

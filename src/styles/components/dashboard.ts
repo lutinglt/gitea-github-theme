@@ -21,13 +21,6 @@ import { css, cssCombine, otherThemeVars, themeVars } from "@lutinglt/gitea-gith
 import { labelStyle } from "@lutinglt/gitea-github-theme/styles/common"
 
 const dashboard = css`
-  .page-content.dashboard {
-    /* 仪表板切换控制用户按钮 */
-    .ui.dropdown .menu.context-user-switch .scrolling.menu {
-      animation: none; /* 去掉嵌套菜单导致的多余动画 */
-      box-shadow: 0px 0px 0px 1px ${themeVars.color.secondary.self} !important;
-    }
-  }
   /* 首页仪表板, 避免选中管理员后台的维护管理面板 */
   .page-content.dashboard.feeds {
     /* 仓库列表的仓库/组织切换按钮 */

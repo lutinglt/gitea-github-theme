@@ -24,3 +24,8 @@
 - Fix pagination button style.
 - Fix section selection dropdown style.
 - Fix heatmap edge overflow.
+- Fix issue detailed page style.
+- Fix the overflow of nested menu content.
+- Fix some dropdown button styles not taking effect.
+- Fix emoji menu styles.
+- Fix issue & PR sidebar styles.

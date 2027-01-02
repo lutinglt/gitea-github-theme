@@ -53,13 +53,28 @@ const tippyBox = css`
         }
       }
     }
-    /* 差异对比中文件路径行右侧的三个点菜单 */
+    /* 差异对比中文件路径行右侧的三个点菜单等很多弹出菜单 */
     &[data-theme="menu"] {
+      border: none;
+      box-shadow: ${themeVars.github.shadow.floating.small};
       .tippy-content {
         padding: 8px;
+        /* emoji 菜单 */
+        &:has(.item.emoji) {
+          padding: 4px;
+          .reaction-picker {
+            padding: 0;
+          }
+        }
         .item {
           border-radius: ${otherThemeVars.border.radius};
           padding: 6px 8px;
+          &.emoji {
+            font-size: 14px;
+            &:hover {
+              background-color: ${themeVars.github.bgColor.accent.emphasis};
+            }
+          }
           &:hover {
             background-color: ${themeVars.github.control.transparent.bgColor.hover};
             box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};

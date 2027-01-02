@@ -34,8 +34,9 @@ const heatmap = css`
       }
       .heatmap-footer {
         color: ${themeVars.color.text.light.num1};
-        padding-left: 20px;
-        padding-right: 8px;
+        font-size: 12px;
+        padding-left: 26px;
+        padding-right: 12px;
       }
       > div {
         /* 避免右移时热力图被裁剪 */
@@ -96,6 +97,13 @@ const heatmap = css`
           }
         }
       }
+    }
+  }
+  /* 小屏幕下缩小方块 */
+  @media (max-width: 1279.98px) {
+    .activity-heatmap-container #user-heatmap > div .heatmap-grid rect {
+      width: 10px;
+      height: 10px;
     }
   }
 `

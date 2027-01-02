@@ -57,7 +57,7 @@ const modal = css`
 
 const modalFix = css`
   /* 覆盖默认的动画 */
-  .ui.modal.transition {
+  .modal-dialog {
     ${animationDown}
   }
 `

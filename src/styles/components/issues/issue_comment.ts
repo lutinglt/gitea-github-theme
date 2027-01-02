@@ -72,16 +72,16 @@ const comment = css`
         height: 20px;
         padding: 0 6px;
       }
-      .context-dropdown {
-        height: 28px;
-        padding: 0 6px;
-        border-radius: ${otherThemeVars.border.radius};
+      .ui.dropdown {
+        color: ${themeVars.color.text.light.num1};
+        height: 26px;
+        padding: 0 6px !important;
         &:hover {
-          background-color: ${themeVars.github.control.transparent.bgColor.hover};
+          background-color: ${themeVars.github.control.transparent.bgColor.hover} !important;
           box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
         }
         &:active {
-          background-color: ${themeVars.github.control.transparent.bgColor.active};
+          background-color: ${themeVars.github.control.transparent.bgColor.active} !important;
           box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
         }
         a.context-menu {
@@ -92,31 +92,20 @@ const comment = css`
           }
         }
         /* 评论菜单的删除按钮 */
-        .menu .item.delete-comment {
+        .menu .item[data-global-click="onConvContentDelete"] {
           color: ${themeVars.color.red.self};
           ${deleteHoverActiveStyle}
         }
       }
     }
-    /* 表情菜单按钮头部+底部 */
-    .ui.dropdown.action.select-reaction > a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: ${themeVars.color.button};
-      border-radius: 9999px;
-      border: 1px solid ${themeVars.color.light.border};
-      color: ${themeVars.color.text.light.num1};
-      padding: 0px 8px !important;
-      height: 28px;
-      width: 28px;
-    }
     /* 底部表情栏 */
     .bottom-reactions {
+      /* 已点表情样式 */
       .ui.ui.ui.label {
         background-color: unset !important;
         border-radius: 9999px;
         border-color: ${themeVars.color.light.border};
+        height: 28px;
         &:hover {
           background-color: ${themeVars.color.reaction.hoverBg} !important;
           border-color: ${themeVars.color.light.border};
@@ -132,9 +121,18 @@ const comment = css`
       }
       /* 显示表情菜单按钮 */
       .select-reaction {
-        padding: 0;
-        /* 两个表情按钮看着怪怪的, 很难受 */
-        /* visibility: visible; */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: ${themeVars.color.button};
+        border-radius: 9999px;
+        border: 1px solid ${themeVars.color.light.border};
+        color: ${themeVars.color.text.light.num1};
+        height: 28px;
+        width: 28px;
+        &:hover {
+          background: ${themeVars.color.hover.self};
+        }
       }
     }
   }
