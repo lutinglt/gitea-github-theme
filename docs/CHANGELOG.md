@@ -29,3 +29,5 @@
 - Fix some dropdown button styles not taking effect.
 - Fix emoji menu styles.
 - Fix issue & PR sidebar styles.
+- Fix pinned issue styles.
+- Fix navbar styles.

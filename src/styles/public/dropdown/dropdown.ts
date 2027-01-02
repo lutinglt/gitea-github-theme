@@ -116,6 +116,12 @@ const dropdown = css`
           }
         }
       }
+      > .header {
+        padding: 8px 12px;
+        &:has(+ .divider) {
+          padding-bottom: 0;
+        }
+      }
       > .divider {
         margin: 8px 0;
       }

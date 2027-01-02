@@ -52,7 +52,52 @@ const navbarRight = css`
         }
       }
     }
-    /* 进入用户页面后, 避免注册, 登录和首页等意外覆盖 */
+    > a.item#navbar-logo {
+      padding: 4px 8px;
+      margin: 0;
+      height: 32px;
+      min-width: 32px;
+      min-height: 32px;
+      &:hover {
+        background: unset;
+      }
+    }
+    /* 通知移外边了, 也不知道 Gitea 一天天折腾什么玩意 */
+    > a.item:not(#navbar-logo) {
+      align-items: center;
+      justify-content: center;
+      border: 1px solid ${themeVars.color.light.border};
+      border-radius: ${otherThemeVars.border.radius};
+      padding: 0;
+      height: 32px;
+      min-width: 32px;
+      min-height: 32px;
+      .svg {
+        color: ${themeVars.color.text.light.num1};
+      }
+      &:hover {
+        .notification_count,
+        .header-stopwatch-dot {
+          border-color: unset;
+        }
+      }
+      /* 通知和计时器的圆点 */
+      .notification_count,
+      .header-stopwatch-dot {
+        content-visibility: hidden;
+        background-color: ${themeVars.github.fgColor.accent};
+        border-radius: 50%;
+        border-color: ${themeVars.color.nav.bg};
+        bottom: calc(100% - 1px);
+        left: calc(100% - 1px);
+        height: 12px;
+        width: 12px;
+        min-height: 12px;
+        min-width: 12px;
+        display: block;
+        padding: 0;
+      }
+    } /* 进入用户页面后, 避免注册, 登录和首页等意外覆盖 */
     .navbar-right:has(.user-menu) {
       gap: 8px;
       /* 右侧按钮, 但不包括头像 */
@@ -118,49 +163,34 @@ const navbarRight = css`
               }
             }
           }
+          &:hover,
           &.active {
             background: unset;
           }
         }
       }
-      /* 通知和计时器的圆点 */
-      a.item {
-        .notification_count,
-        .header-stopwatch-dot {
-          content-visibility: hidden;
-          background-color: ${themeVars.github.fgColor.accent};
-          border-radius: 50%;
-          border-color: ${themeVars.color.nav.bg};
-          bottom: calc(100% - 1px);
-          left: calc(100% - 1px);
-          height: 12px;
-          width: 12px;
-          min-height: 12px;
-          min-width: 12px;
-          display: block;
-          padding: 0;
-        }
-      }
-    }
-    /* 用户菜单 */
-    .navbar-right .user-menu {
-      width: ${fallbackVar(customThemeVars.userMenuWidth, "192px")};
-      max-width: 320px;
-      > .header {
-        font-size: 14px;
-        font-weight: 400;
-        margin: 0;
-        padding: 16px 16px 8px 16px;
-        strong {
-          font-weight: 600;
-        }
-      }
-      > .divider {
-        margin: 8px;
-        width: calc(100% - 16px);
-      }
     }
   }
+
+  /* 用户菜单 */
+  .navbar-right .user-menu {
+    width: ${fallbackVar(customThemeVars.userMenuWidth, "192px")};
+    max-width: 320px;
+    > .header {
+      font-size: 14px;
+      font-weight: 400;
+      margin: 0;
+      padding: 16px 16px 8px 16px;
+      strong {
+        font-weight: 600;
+      }
+    }
+    > .divider {
+      margin: 8px;
+      width: calc(100% - 16px);
+    }
+  }
+
   /* 手机下的导航栏 */
   @media (max-width: 767.98px) {
     #navbar {

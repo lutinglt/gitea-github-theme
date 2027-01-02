@@ -196,8 +196,8 @@ const activity = css`
       .item-trailing {
         align-self: center;
         svg {
-          height: 24px;
-          width: 24px;
+          height: 20px;
+          width: 20px;
         }
       }
     }
